@@ -1,0 +1,33 @@
+# Credentials and machine-local configuration
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+# Dependencies and generated execution evidence
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.validation-tmp/
+verification/
+verification.json
+work/
+playwright-report/
+test-results/
+blob-report/
+build/
+dist/
+# The lab action distribution is authored source, not a generated build here.
+!labs/**/dist/
+!labs/**/dist/index.js
+# Editor and OS files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

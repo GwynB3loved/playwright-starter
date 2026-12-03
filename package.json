@@ -1,0 +1,22 @@
+{
+  "name": "playwright-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Copyable Playwright smoke tests with a fictional offline demo",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:a11y": "playwright test tests/accessibility",
+    "test:visual": "playwright test tests/visual --project=chromium",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "1.62.1",
+    "@types/node": "22.10.2",
+    "playwright-core": "1.62.1",
+    "typescript": "5.9.3"
+  },
+  "license": "MIT"
+}

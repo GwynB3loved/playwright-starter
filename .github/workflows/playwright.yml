@@ -1,0 +1,48 @@
+name: Source and browser verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify Python suites and named mutants serially
+        run: python3 validate.py
+  browsers:
+    runs-on: ubuntu-24.04
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@1e60f620b9541dca151540d0c9b8e29e24a330a2
+        with:
+          node-version: '22'
+      - name: Resolve exact direct dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Install browser dependencies
+        run: npx --no-install playwright install --with-deps chromium firefox webkit
+      - name: Type check
+        run: npm run typecheck
+      - name: Browser tests
+        run: npm test
+      - name: Retain reports and resolved dependency lock
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: browser-evidence
+          path: |
+            playwright-report/
+            test-results/
+            package-lock.json
+          if-no-files-found: warn
+          retention-days: 7
